@@ -11,15 +11,15 @@
   <link id="googleFontLink" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-color: #f4f1ea;
-      --surface-color: #ffffff;
-      --text-color: #1c1917;
-      --muted-color: #57534e;
-      --primary-color: #0f3d3e;
-      --accent-color: #b45309;
-      --border-color: #e5dec9;
-      --header-bg-start: #092627;
-      --header-bg-end: #165253;
+      --bg-color: #F5EFE6;
+      --surface-color: #FBF8F3;
+      --text-color: #231918;
+      --muted-color: #6B5B57;
+      --primary-color: #5A1E2B;
+      --accent-color: #9A6B42;
+      --border-color: #E2D6C5;
+      --header-bg-start: #3B121B;
+      --header-bg-end: #632432;
       --heading-font: 'Playfair Display', serif;
       --body-font: 'Inter', sans-serif;
       --base-font-size: 16px;
@@ -35,7 +35,6 @@
       transition: background 0.3s, color 0.3s;
     }
 
-    /* Loader */
     #loader {
       position: fixed; inset: 0; background: var(--bg-color);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -48,7 +47,6 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Top Control Bar */
     .top-bar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
       padding: 10px 20px; background: var(--header-bg-start); color: #fff;
@@ -60,7 +58,6 @@
     }
     .top-bar select option { color: #111; background: #fff; }
 
-    /* Hero Header */
     header.hero {
       background: linear-gradient(135deg, var(--header-bg-start), var(--header-bg-end));
       color: #ffffff; text-align: center; padding: 48px 20px 56px;
@@ -77,17 +74,15 @@
     .nickname-tag { font-size: 1.05rem; opacity: 0.9; margin-bottom: 14px; font-weight: 500; }
     .hero-intro { max-width: 720px; margin: 0 auto 20px; font-size: 0.98rem; opacity: 0.92; }
     .website-pill {
-      display: inline-block; background: #ffffff; color: #092627; text-decoration: none;
+      display: inline-block; background: #ffffff; color: #3B121B; text-decoration: none;
       font-weight: 600; font-size: 0.88rem; padding: 8px 18px; border-radius: 999px;
     }
 
-    /* Main Container */
     main.container {
       max-width: 1020px; margin: -24px auto 40px; padding: 0 16px;
       display: flex; flex-direction: column; gap: 28px;
     }
 
-    /* Slider */
     .slider-box {
       position: relative; background: var(--surface-color); border: 1px solid var(--border-color);
       border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06);
@@ -103,7 +98,6 @@
     .slider-prev { left: 12px; }
     .slider-next { right: 12px; }
 
-    /* Cards Grid */
     .cards-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;
     }
@@ -122,7 +116,6 @@
       border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
     }
 
-    /* Split Section (Remarks & Form) */
     .split-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px;
     }
@@ -133,7 +126,6 @@
     .split-card h3 { font-family: var(--heading-font); font-size: 1.25rem; margin-bottom: 6px; }
     .split-card p { font-size: 0.9rem; color: var(--muted-color); margin-bottom: 16px; }
 
-    /* Social Connections */
     .social-box {
       background: var(--surface-color); border: 1px solid var(--border-color);
       border-radius: 16px; padding: 24px; text-align: center;
@@ -148,7 +140,6 @@
     }
     .social-btn:hover { background: var(--primary-color); color: #fff; }
 
-    /* Sub-View (Details / Remarks / Form) */
     #subView {
       display: none; background: var(--surface-color); border: 1px solid var(--border-color);
       border-radius: 16px; padding: 24px;
@@ -162,9 +153,9 @@
       border: 1px solid var(--border-color); border-left: 5px solid var(--primary-color);
       margin-bottom: 14px;
     }
-    .detail-item.gold { border-left-color: #d97706; }
-    .detail-item.red { border-left-color: #dc2626; }
-    .detail-item.teal { border-left-color: #0d9488; }
+    .detail-item.gold { border-left-color: #9A6B42; }
+    .detail-item.red { border-left-color: #991b1b; }
+    .detail-item.teal { border-left-color: #0f766e; }
     .detail-badge {
       display: inline-block; font-size: 0.72rem; font-weight: 700; color: #fff;
       background: var(--primary-color); padding: 3px 10px; border-radius: 6px; margin-bottom: 8px;
@@ -174,7 +165,6 @@
     .detail-item p { font-size: 0.94rem; color: var(--muted-color); white-space: pre-line; }
     .detail-link { display: inline-block; margin-top: 8px; color: var(--accent-color); font-weight: 600; font-size: 0.88rem; }
 
-    /* Form */
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
     .form-group input, .form-group textarea {
@@ -188,14 +178,22 @@
     }
     #formStatus { margin-top: 12px; font-weight: 600; color: var(--primary-color); }
 
-    /* Footer */
     footer {
       text-align: center; padding: 28px 16px; border-top: 1px solid var(--border-color);
       color: var(--muted-color); font-size: 0.88rem;
     }
     footer a { color: var(--primary-color); font-weight: 600; text-decoration: none; }
 
-    /* Google Translate Element Hidden Styling */
+    /* Double-Tap Exit Toast */
+    #exitToast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+      background: rgba(30, 11, 16, 0.94); color: #F4ECE4;
+      padding: 10px 20px; border-radius: 999px; font-size: 0.88rem; font-weight: 500;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.28); z-index: 10000;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    }
+    #exitToast.show { opacity: 1; }
+
     .goog-te-banner-frame.skiptranslate { display: none !important; }
     body { top: 0 !important; }
     #google_translate_element { display: none; }
@@ -208,9 +206,9 @@
     <p>Loading Portfolio...</p>
   </div>
 
+  <div id="exitToast">Press back again to exit</div>
   <div id="google_translate_element"></div>
 
-  <!-- Top Controls -->
   <div class="top-bar">
     <div>
       <select id="langSelect" onchange="changeLanguage(this.value)"></select>
@@ -220,7 +218,6 @@
     </div>
   </div>
 
-  <!-- Header -->
   <header class="hero">
     <div class="brand-tag" id="brandTag"></div>
     <h1 id="mainName"></h1>
@@ -229,18 +226,15 @@
     <a class="website-pill" id="websitePill" href="#" target="_blank"></a>
   </header>
 
-  <!-- Main Content -->
   <main class="container">
     <div id="homeView" style="display:flex; flex-direction:column; gap:28px;"></div>
 
-    <!-- Detail / Remarks / Form Sub-view -->
     <section id="subView">
-      <button class="back-btn" id="backBtn" onclick="goHome()">← Back to Home</button>
+      <button class="back-btn" id="backBtn" onclick="goHome(true)">← Back to Home</button>
       <div id="subContent"></div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer>
     <p id="footerTitle"></p>
     <p style="margin:6px 0;"><a id="footerUrl" href="#" target="_blank"></a></p>
@@ -256,6 +250,8 @@
     let isDark = false;
     let slideIndex = 0;
     let slideTimer = null;
+    let lastBackTime = 0;
+    let allowExit = false;
 
     function isShown(val) {
       return String(val || "Show").trim().toLowerCase() !== "hide";
@@ -270,7 +266,43 @@
       return u;
     }
 
+    /* Smart Back Button & Double-Tap Exit Protection */
+    function setupBackGuard() {
+      history.replaceState({ view: "home" }, "", "");
+      history.pushState({ view: "guard" }, "", "");
+
+      window.addEventListener("popstate", () => {
+        if (allowExit) return;
+
+        const subView = document.getElementById("subView");
+        if (subView && subView.style.display === "block") {
+          subView.style.display = "none";
+          document.getElementById("homeView").style.display = "flex";
+          history.pushState({ view: "guard" }, "", "");
+          return;
+        }
+
+        const now = Date.now();
+        if (now - lastBackTime < 2000) {
+          allowExit = true;
+          history.back();
+        } else {
+          lastBackTime = now;
+          showExitToast();
+          history.pushState({ view: "guard" }, "", "");
+        }
+      });
+    }
+
+    function showExitToast() {
+      const toast = document.getElementById("exitToast");
+      toast.textContent = UI.exit_toast || "Press back again to exit";
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1900);
+    }
+
     async function init() {
+      setupBackGuard();
       try {
         const res = await fetch(WEB_APP_URL);
         DB = await res.json();
@@ -573,7 +605,6 @@
       }
     }
 
-    /* Google Translate */
     function googleTranslateElementInit() {
       new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
     }
