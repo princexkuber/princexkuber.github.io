@@ -38,7 +38,7 @@
     #loader {
       position: fixed; inset: 0; background: var(--bg-color);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      z-index: 9999; transition: opacity 0.4s;
+      z-index: 9999; transition: opacity 0.3s;
     }
     .spinner {
       width: 42px; height: 42px; border: 4px solid var(--border-color);
@@ -184,7 +184,6 @@
     }
     footer a { color: var(--primary-color); font-weight: 600; text-decoration: none; }
 
-    /* Double-Tap Exit Toast */
     #exitToast {
       position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
       background: rgba(30, 11, 16, 0.94); color: #F4ECE4;
@@ -230,7 +229,7 @@
     <div id="homeView" style="display:flex; flex-direction:column; gap:28px;"></div>
 
     <section id="subView">
-      <button class="back-btn" id="backBtn" onclick="goHome(true)">← Back to Home</button>
+      <button class="back-btn" id="backBtn" onclick="goHome()">← Back to Home</button>
       <div id="subContent"></div>
     </section>
   </main>
@@ -243,6 +242,7 @@
 
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw8v0v8-f5Ygai_a1p96tAN94p6Tsry3bXu-prpC7VFdKi4rlRJyxFA_0GSEl2-NqnzcQ/exec";
+    const CACHE_KEY = "ksk_portfolio_cache";
 
     let DB = {};
     let UI = {};
@@ -266,7 +266,6 @@
       return u;
     }
 
-    /* Smart Back Button & Double-Tap Exit Protection */
     function setupBackGuard() {
       history.replaceState({ view: "home" }, "", "");
       history.pushState({ view: "guard" }, "", "");
@@ -301,23 +300,38 @@
       setTimeout(() => toast.classList.remove("show"), 1900);
     }
 
+    function renderAll() {
+      applyColorsAndFonts();
+      applySEO();
+      applyHeaderFooter();
+      applyLanguages();
+      applyUILabels();
+      renderHomeLayout();
+    }
+
     async function init() {
       setupBackGuard();
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached) {
+        try {
+          DB = JSON.parse(cached);
+          renderAll();
+          document.getElementById("loader").style.display = "none";
+        } catch (e) {}
+      }
+
       try {
         const res = await fetch(WEB_APP_URL);
-        DB = await res.json();
-        applyColorsAndFonts();
-        applySEO();
-        applyHeaderFooter();
-        applyLanguages();
-        applyUILabels();
-        renderHomeLayout();
+        const freshData = await res.json();
+        localStorage.setItem(CACHE_KEY, JSON.stringify(freshData));
+        DB = freshData;
+        renderAll();
       } catch (err) {
         console.error("Load error:", err);
       } finally {
         const loader = document.getElementById("loader");
         loader.style.opacity = "0";
-        setTimeout(() => loader.style.display = "none", 350);
+        setTimeout(() => loader.style.display = "none", 250);
       }
     }
 
@@ -361,6 +375,7 @@
         const el = document.getElementById(id);
         const item = hf[key];
         if (!el || !item || !isShown(item.Status)) { if (el) el.style.display = "none"; return; }
+        el.style.display = "";
         el.textContent = item.Value || "";
         if (isLink && item.Link_URL) el.href = item.Link_URL;
       };
@@ -368,7 +383,9 @@
       setEl("brandTag", "brand_tag", false);
       setEl("mainName", "main_name", false);
       if (hf.nickname && isShown(hf.nickname.Status) && hf.nickname.Value) {
-        document.getElementById("nickName").textContent = "(" + hf.nickname.Value + ")";
+        const nickEl = document.getElementById("nickName");
+        nickEl.style.display = "";
+        nickEl.textContent = "(" + hf.nickname.Value + ")";
       } else {
         document.getElementById("nickName").style.display = "none";
       }
@@ -381,17 +398,21 @@
 
     function applyLanguages() {
       const sel = document.getElementById("langSelect");
+      const currentVal = sel.value;
       const langs = (DB.Languages || [])
         .filter(l => isShown(l.Status) && l.Lang_Code)
         .sort((a, b) => Number(a.Order || 99) - Number(b.Order || 99));
       if (!langs.length) { sel.style.display = "none"; return; }
+      sel.style.display = "";
       sel.innerHTML = langs.map(l => `<option value="${l.Lang_Code}">${l.Label}</option>`).join("");
+      if (currentVal) sel.value = currentVal;
     }
 
     function applyUILabels() {
       (DB.UI_Labels || []).forEach(r => { if (r.Label_Key) UI[r.Label_Key.trim()] = r.Text_Value; });
       if (UI.back_btn) document.getElementById("backBtn").textContent = UI.back_btn;
-      if (UI.dark_btn) document.getElementById("themeToggle").textContent = UI.dark_btn;
+      const btn = document.getElementById("themeToggle");
+      btn.textContent = isDark ? (UI.light_btn || "☀️ Light") : (UI.dark_btn || "🌙 Dark");
     }
 
     function renderHomeLayout() {
@@ -417,6 +438,7 @@
         .sort((a, b) => Number(a.Order || 99) - Number(b.Order || 99));
       if (!photos.length) return wrap;
 
+      slideIndex = 0;
       wrap.className = "slider-box";
       wrap.innerHTML = photos.map((p, idx) => `
         <div class="slide ${idx === 0 ? 'active' : ''}">
@@ -429,8 +451,8 @@
       ` : "");
 
       const speed = Number(photos[0].Slide_Speed_Sec || 4) * 1000;
+      if (slideTimer) clearInterval(slideTimer);
       if (photos.length > 1) {
-        if (slideTimer) clearInterval(slideTimer);
         slideTimer = setInterval(() => moveSlide(1), speed);
       }
       return wrap;
